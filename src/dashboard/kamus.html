@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kamus - Kawan Isyarat</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Titan+One&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Poppins", "sans-serif"],
+              brand: ["Titan One", "cursive"],
+            },
+            colors: { brandBlue: "#2A8DF5", brandSoft: "#f8fafc" },
+          },
+        },
+      };
+    </script>
+    <style>
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        animation: fadeIn 0.5s ease-out forwards;
+        opacity: 0;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-brandSoft text-slate-800 h-screen w-screen flex overflow-hidden font-sans"
+  >
+    <aside class="w-64 bg-white border-r border-slate-100 flex flex-col z-20">
+      <div class="flex flex-col items-center pt-6">
+        <div
+          class="w-16 h-16 bg-slate-400 rounded-full flex items-center justify-center text-white text-3xl mb-2 shadow-md"
+        >
+          <i class="ph ph-user"></i>
+        </div>
+        <h1
+          class="text-lg font-brand text-brandBlue tracking-wide text-center leading-tight"
+        >
+          Kawan Isyarat
+        </h1>
+      </div>
+      <nav class="flex-1 px-4 py-8 space-y-2">
+        <a
+          href="beranda.html"
+          class="w-full flex items-center gap-3 px-4 py-3.5 text-slate-500 hover:bg-blue-50 hover:text-brandBlue rounded-full font-medium transition-all duration-500"
+          ><i class="ph ph-house text-xl"></i> Beranda</a
+        >
+        <a
+          href="deteksi.html"
+          class="w-full flex items-center gap-3 px-4 py-3.5 text-slate-500 hover:bg-blue-50 hover:text-brandBlue rounded-full font-medium transition-all duration-500"
+          ><i class="ph ph-corners-out text-xl"></i> Deteksi Realtime</a
+        >
+        <a
+          href="kamus.html"
+          class="w-full flex items-center gap-3 px-4 py-3.5 bg-brandBlue text-white rounded-full font-semibold transition-all duration-500 shadow-md shadow-blue-200"
+          ><i class="ph ph-book-open text-xl"></i> Kamus Isyarat</a
+        >
+        <a
+          href="komunitas.html"
+          class="w-full flex items-center gap-3 px-4 py-3.5 text-slate-500 hover:bg-blue-50 hover:text-brandBlue rounded-full font-medium transition-all duration-500"
+          ><i class="ph ph-users text-xl"></i> Komunitas</a
+        >
+      </nav>
+      <div class="px-4 pb-2 space-y-2">
+        <button
+          class="w-full flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-slate-800 font-medium transition duration-500"
+        >
+          <i class="ph ph-question text-xl"></i> Bantuan
+        </button>
+        <a
+          href="../../index.html"
+          class="w-full flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-red-500 font-medium transition duration-500"
+        >
+          <i class="ph ph-sign-out text-xl"></i> Keluar
+        </a>
+      </div>
+    </aside>
+
+    <main
+      class="flex-1 flex flex-col p-10 overflow-y-auto  relative"
+    >
+      <div
+        class="bg-white rounded-[2rem] p-8 shadow-sm border border-slate-100 flex-1 flex flex-col relative"
+      >
+        <div
+          class="px-4 pb-2 border-b border-slate-100 shrink-0 bg-white z-10""
+        >
+          <h2 class="text-3xl font-bold text-slate-900 mb-2">
+            Cari Tanda & Kosakata Isyarat
+          </h2>
+          <p class="text-slate-500 mb-6">
+            Jelajahi perpustakaan visual komprehensif kami untuk memperdalam
+            pemahaman.
+          </p>
+
+          <div class="flex flex-col md:flex-row gap-4 mb-4">
+            <div class="relative flex-1">
+              <i
+                class="ph ph-magnifying-glass absolute left-5 top-3.5 text-slate-400 text-xl"
+              ></i>
+              <input
+                type="text"
+                id="searchInput"
+                onkeyup="filterKamus()"
+                placeholder="Cari huruf, angka, atau kata..."
+                class="w-full bg-brandSoft border-none rounded-xl pl-14 pr-6 py-3.5 focus:ring-2 focus:ring-brandBlue outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="flex gap-3 mb-4 overflow-x-auto pb-2">
+            <button
+              onclick="setFilter('semua', this)"
+              class="filter-btn active bg-brandBlue text-white px-6 py-2.5 rounded-full font-semibold text-sm transition duration-500 shadow-md shadow-blue-200"
+            >
+              Semua
+            </button>
+            <button
+              onclick="setFilter('bisindo', this)"
+              class="filter-btn bg-slate-100 text-slate-600 hover:bg-slate-200 px-6 py-2.5 rounded-full font-medium text-sm transition duration-500"
+            >
+              BISINDO
+            </button>
+            <button
+              onclick="setFilter('sibi', this)"
+              class="filter-btn bg-slate-100 text-slate-600 hover:bg-slate-200 px-6 py-2.5 rounded-full font-medium text-sm transition duration-500"
+            >
+              SIBI
+            </button>
+            <button
+              onclick="setFilter('huruf', this)"
+              class="filter-btn bg-slate-100 text-slate-600 hover:bg-slate-200 px-6 py-2.5 rounded-full font-medium text-sm transition duration-500"
+            >
+              Huruf
+            </button>
+            <button
+              onclick="setFilter('angka', this)"
+              class="filter-btn bg-slate-100 text-slate-600 hover:bg-slate-200 px-6 py-2.5 rounded-full font-medium text-sm transition duration-500"
+            >
+              Angka
+            </button>
+            <button
+              onclick="setFilter('kata', this)"
+              class="filter-btn bg-slate-100 text-slate-600 hover:bg-slate-200 px-6 py-2.5 rounded-full font-medium text-sm transition duration-500"
+            >
+              Kata
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="kamusGrid"
+          class="flex-1 overflow-y-auto custom-scrollbar px-4 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6 pb-6"
+        >
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="a"
+          >
+            <!-- kamus alfabet -->
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-squareflex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/a.jpeg"
+                  alt="Huruf A"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">A</h4>
+            <p class="text-slate-500 text-sm px-2 mb-4">Alfabet</p>
+            <!-- <button
+              class="w-full bg-slate-50 text-brandBlue font-semibold py-3 rounded-xl hover:bg-blue-50 transition border border-slate-100 flex justify-center gap-2"
+            >
+              <i class="ph ph-video-camera text-lg"></i> Selengkapnya
+            </button> -->
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="b"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/b.jpeg"
+                  alt="Huruf B"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">B</h4>
+            <p class="text-slate-500 text-sm px-2 mb-4">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="c"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/c.jpeg"
+                  alt="Huruf C"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">C</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="d"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/d.jpeg"
+                  alt="Huruf "
+                  D
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">D</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="e"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/e.jpeg"
+                  alt="Huruf E"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">E</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="f"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/f.jpeg"
+                  alt="Huruf F"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">F</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="g"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/g.jpeg"
+                  alt="Huruf G"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">G</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="h"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/h.jpeg"
+                  alt="Huruf H"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">H</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="i"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/i.jpeg"
+                  alt="Huruf I"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">I</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="kk"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/k.jpeg"
+                  alt="Huruf K"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">K</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="l"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/l.jpeg"
+                  alt="Huruf L"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">L</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="m"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/m.jpeg"
+                  alt="Huruf M"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">M</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="n"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/n.jpeg"
+                  alt="Huruf N"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">N</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="o"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/o.jpeg"
+                  alt="Huruf O"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">O</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="p"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/p.jpeg"
+                  alt="Huruf P"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">P</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="q"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/q.jpeg"
+                  alt="Huruf Q"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">Q</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="r"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/r.jpeg"
+                  alt="Huruf R"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">R</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="s"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/s.jpeg"
+                  alt="Huruf S"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">S</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="t"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/t.jpeg"
+                  alt="Huruf T"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">T</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="u"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/u.jpeg"
+                  alt="Huruf U"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">U</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="v"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/v.jpeg"
+                  alt="Huruf V"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">V</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="w"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/w.jpeg"
+                  alt="Huruf W"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">W</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="x"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/x.jpeg"
+                  alt="Huruf X"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">X</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="huruf sibi"
+            data-nama="y"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              <div
+                class="bg-brandSoft rounded-[1.5rem] aspect-square flex items-center justify-center overflow-hidden shadow-inner"
+              >
+                <img
+                  src="../assets/sibi/y.jpeg"
+                  alt="Huruf Y"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">Y</h4>
+            <p class="text-slate-500 text-sm px-2">Alfabet</p>
+          </div>
+
+          <!-- kamus angka -->
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="angka"
+            data-nama="satu 1"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner text-brandBlue font-brand"
+            >
+              1
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">Satu</h4>
+            <p class="text-slate-500 text-sm px-2 mb-4">Angka</p>
+            <button
+              class="w-full bg-slate-50 text-brandBlue font-semibold py-3 rounded-xl hover:bg-blue-50 transition border border-slate-100 flex justify-center gap-2"
+            >
+              <i class="ph ph-video-camera text-lg"></i> Selengkapnya
+            </button>
+          </div>
+
+          <div
+            class="kamus-item bg-white border border-slate-200 rounded-[2rem] p-4 flex flex-col shadow-sm"
+            data-kategori="kata"
+            data-nama="halo"
+          >
+            <div
+              class="bg-brandSoft rounded-[1.5rem] aspect-square mb-4 flex items-center justify-center text-6xl shadow-inner"
+            >
+              👋
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 px-2">Halo</h4>
+            <p class="text-slate-500 text-sm px-2 mb-4">Kata Sapaan</p>
+            <button
+              class="w-full bg-slate-50 text-brandBlue font-semibold py-3 rounded-xl hover:bg-blue-50 transition border border-slate-100 flex justify-center gap-2"
+            >
+              <i class="ph ph-video-camera text-lg"></i> Selengkapnya
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      let currentKategori = "semua";
+
+      function setFilter(kategori, btnElement) {
+        currentKategori = kategori;
+
+        // gaya tombol aktif
+        const btns = document.querySelectorAll(".filter-btn");
+        btns.forEach((btn) => {
+          btn.classList.remove(
+            "bg-brandBlue",
+            "text-white",
+            "shadow-md",
+            "shadow-blue-200",
+          );
+          btn.classList.add(
+            "bg-slate-100",
+            "text-slate-600",
+            "hover:bg-slate-200",
+          );
+        });
+        btnElement.classList.remove(
+          "bg-slate-100",
+          "text-slate-600",
+          "hover:bg-slate-200",
+        );
+        btnElement.classList.add(
+          "bg-brandBlue",
+          "text-white",
+          "shadow-md",
+          "shadow-blue-200",
+        );
+
+        filterKamus();
+      }
+
+      function filterKamus() {
+        const searchQuery = document.getElementById("searchInput").value.toLowerCase();
+        const items = document.querySelectorAll(".kamus-item");
+
+        items.forEach((item) => {
+          // Ambil atribut kategori, lalu pecah berdasarkan spasi menjadi sebuah daftar (array)
+          const itemKategoriArray = item.getAttribute("data-kategori").toLowerCase().split(" ");
+          const itemNama = item.getAttribute("data-nama").toLowerCase();
+
+          // Cek apakah tombol kategori yang sedang aktif ADA di dalam daftar kategori item tersebut
+          const matchesKategori = currentKategori === "semua" || itemKategoriArray.includes(currentKategori);
+          
+          // Cek pencarian teks
+          const matchesSearch = itemNama.includes(searchQuery);
+
+          // Tampilkan jika cocok keduanya
+          if (matchesKategori && matchesSearch) {
+            item.style.display = "flex";
+          } else {
+            item.style.display = "none";
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Komunitas - Kawan Isyarat</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Titan+One&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Poppins", "sans-serif"],
+              brand: ["Titan One", "cursive"],
+            },
+            colors: { brandBlue: "#2A8DF5", brandSoft: "#f8fafc" },
+          },
+        },
+      };
+    </script>
+    <style>
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        animation: fadeIn 0.5s ease-out forwards;
+        opacity: 0;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-brandSoft text-slate-800 h-screen w-screen flex overflow-hidden font-sans"
+  >
+    <aside class="w-64 bg-white border-r border-slate-100 flex flex-col z-20">
+      <div class="flex flex-col items-center pt-6">
+        <div
+          class="w-16 h-16 bg-slate-400 rounded-full flex items-center justify-center text-white text-3xl mb-2 shadow-md"
+        >
+          <i class="ph ph-user"></i>
+        </div>
+        <h1
+          class="text-lg font-brand text-brandBlue tracking-wide text-center leading-tight"
+        >
+          Kawan Isyarat
+        </h1>
+      </div>
+      <nav class="flex-1 px-4 py-8 space-y-2">
+        <a
+          href="beranda.html"
+          class="w-full flex items-center gap-3 px-4 py-3.5 text-slate-500 hover:bg-blue-50 hover:text-brandBlue rounded-full font-medium transition-all duration-500"
+          ><i class="ph ph-house text-xl"></i> Beranda</a
+        >
+        <a
+          href="deteksi.html"
+          class="w-full flex items-center gap-3 px-4 py-3.5 text-slate-500 hover:bg-blue-50 hover:text-brandBlue rounded-full font-medium transition-all duration-500"
+          ><i class="ph ph-corners-out text-xl"></i> Deteksi Realtime</a
+        >
+        <a
+          href="kamus.html"
+          class="w-full flex items-center gap-3 px-4 py-3.5 text-slate-500 hover:bg-blue-50 hover:text-brandBlue rounded-full font-medium transition-all duration-500"
+          ><i class="ph ph-book-open text-xl"></i> Kamus Isyarat</a
+        >
+        <a
+          href="komunitas.html"
+          class="w-full flex items-center gap-3 px-4 py-3.5 bg-brandBlue text-white rounded-full font-semibold transition-all duration-500 shadow-md shadow-blue-200"
+          ><i class="ph ph-users text-xl"></i> Komunitas</a
+        >
+      </nav>
+      <div class="px-4 pb-2 space-y-2">
+        <button
+          class="w-full flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-slate-800 font-medium transition duration-500"
+        >
+          <i class="ph ph-question text-xl"></i> Bantuan
+        </button>
+        <a
+          href="../../index.html"
+          class="w-full flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-red-500 font-medium transition duration-500"
+        >
+          <i class="ph ph-sign-out text-xl"></i> Keluar
+        </a>
+      </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col p-10 overflow-hidden relative">
+      <div class="flex justify-between items-center mb-6 shrink-0">
+        <h2 class="text-3xl font-bold text-slate-900">Komunitas</h2>
+        <div class="flex gap-4">
+          <button
+            class="w-10 h-10 bg-white rounded-full shadow-sm flex items-center justify-center hover:text-brandBlue transition"
+          >
+            <i class="ph ph-bell text-xl"></i>
+          </button>
+          <button
+            class="w-10 h-10 bg-white rounded-full shadow-sm flex items-center justify-center hover:text-brandBlue transition"
+          >
+            <i class="ph ph-paper-plane-tilt text-xl"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-8 flex-1 overflow-hidden">
+        <div
+          class="lg:w-2/3 flex flex-col gap-6 overflow-y-auto custom-scrollbar pr-4 pb-10"
+        >
+          <div
+            class="flex gap-4 overflow-x-auto pb-4 custom-scrollbar shrink-0"
+          >
+            <div
+              class="flex flex-col items-center gap-1 min-w-[70px] cursor-pointer group"
+            >
+              <div
+                class="w-16 h-16 rounded-full border-2 border-dashed border-slate-300 flex items-center justify-center bg-white group-hover:border-brandBlue transition duration-500"
+              >
+                <i
+                  class="ph ph-plus text-2xl text-slate-400 group-hover:text-brandBlue"
+                ></i>
+              </div>
+              <span class="text-xs font-medium text-slate-600"
+                >Cerita Anda</span
+              >
+            </div>
+
+            <div
+              class="flex flex-col items-center gap-1 min-w-[70px] cursor-pointer"
+            >
+              <div
+                class="w-16 h-16 rounded-full p-1 bg-gradient-to-tr from-brandBlue to-blue-300"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=150"
+                  class="w-full h-full rounded-full object-cover border-2 border-white"
+                />
+              </div>
+              <span class="text-xs font-medium text-slate-800">Gabriel</span>
+            </div>
+
+            <div
+              class="flex flex-col items-center gap-1 min-w-[70px] cursor-pointer"
+            >
+              <div
+                class="w-16 h-16 rounded-full p-1 bg-gradient-to-tr from-brandBlue to-blue-300"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150"
+                  class="w-full h-full rounded-full object-cover border-2 border-white"
+                />
+              </div>
+              <span class="text-xs font-medium text-slate-800">Yumi</span>
+            </div>
+          </div>
+
+          <div
+            class="bg-white p-4 rounded-3xl shadow-sm border border-slate-100 flex gap-4 items-center shrink-0"
+          >
+            <div
+              class="w-10 h-10 bg-slate-900 rounded-full text-white flex items-center justify-center flex-shrink-0"
+            >
+              <i class="ph ph-user"></i>
+            </div>
+            <input
+              type="text"
+              placeholder="Ceritakan pengalaman belajarmu hari ini..."
+              class="w-full bg-brandSoft border-none rounded-full px-5 py-2.5 focus:ring-1 focus:ring-brandBlue outline-none text-sm"
+            />
+            <button
+              class="bg-brandBlue text-white px-5 py-2.5 rounded-full font-semibold text-sm shadow-md hover:bg-blue-600 transition duration-500 flex-shrink-0"
+            >
+              Posting
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <h3 class="font-bold text-slate-700 mt-2">Postingan Terbaru</h3>
+            <div
+              class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100"
+            >
+              <div class="flex justify-between items-start mb-4">
+                <div class="flex gap-3 items-center">
+                  <img
+                    src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150"
+                    class="w-12 h-12 rounded-full object-cover"
+                  />
+                  <div>
+                    <h4 class="font-bold text-slate-900 leading-none">Yumi</h4>
+                    <span class="text-xs text-slate-400">1 jam yang lalu</span>
+                  </div>
+                </div>
+                <button
+                  class="text-brandBlue font-semibold text-sm bg-blue-50 px-3 py-1 rounded-full"
+                >
+                  Ikuti
+                </button>
+              </div>
+              <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                Pagi tadi aku ke warung, mau beli bubur ayam. Aku tunjuk panci,
+                lalu tirukan orang makan. Eh, malah dikasih lontong sayur. Aku
+                coba gaya lain - gerakin tangan kayak sayap ayam. Dikasihnya
+                malah ayam goreng. Akhirnya dapet juga (buburnya), walau seru
+                banget ngerasain miskomunikasi lucu ini! Semangat terus belajar
+                BISINDO teman-teman!
+              </p>
+              <div class="flex gap-2 mb-4">
+                <span
+                  class="text-xs text-brandBlue bg-blue-50 px-2 py-1 rounded-lg"
+                  >#dailyLife</span
+                >
+                <span
+                  class="text-xs text-brandBlue bg-blue-50 px-2 py-1 rounded-lg"
+                  >#AsikAja</span
+                >
+              </div>
+              <div
+                class="flex gap-6 border-t border-slate-100 pt-4 text-slate-400"
+              >
+                <button
+                  class="flex items-center gap-1 hover:text-red-500 transition"
+                >
+                  <i class="ph ph-heart text-xl"></i> 24
+                </button>
+                <button
+                  class="flex items-center gap-1 hover:text-brandBlue transition"
+                >
+                  <i class="ph ph-chat-circle text-xl"></i> 5
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:w-1/3 flex flex-col gap-6">
+          <div class="relative">
+            <i
+              class="ph ph-magnifying-glass absolute left-4 top-3.5 text-slate-400 text-lg"
+            ></i>
+            <input
+              type="text"
+              placeholder="Cari postingan..."
+              class="w-full bg-white shadow-sm border-none rounded-xl pl-12 pr-4 py-3 focus:ring-1 focus:ring-brandBlue outline-none"
+            />
+          </div>
+
+          <div
+            class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100"
+          >
+            <h3 class="font-bold text-slate-900 mb-4">Obrolan Hangat</h3>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="bg-brandSoft border border-slate-100 text-slate-600 text-sm px-3 py-1.5 rounded-full cursor-pointer hover:border-brandBlue hover:text-brandBlue transition"
+                >#dailyLife</span
+              >
+              <span
+                class="bg-brandSoft border border-slate-100 text-slate-600 text-sm px-3 py-1.5 rounded-full cursor-pointer hover:border-brandBlue hover:text-brandBlue transition"
+                >#LucuBgt</span
+              >
+              <span
+                class="bg-brandSoft border border-slate-100 text-slate-600 text-sm px-3 py-1.5 rounded-full cursor-pointer hover:border-brandBlue hover:text-brandBlue transition"
+                >#AsikAja</span
+              >
+              <span
+                class="bg-brandSoft border border-slate-100 text-slate-600 text-sm px-3 py-1.5 rounded-full cursor-pointer hover:border-brandBlue hover:text-brandBlue transition"
+                >#Share</span
+              >
+              <span
+                class="bg-brandSoft border border-slate-100 text-slate-600 text-sm px-3 py-1.5 rounded-full cursor-pointer hover:border-brandBlue hover:text-brandBlue transition"
+                >#Event</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <button
+          class="absolute bottom-8 right-8 w-16 h-16 bg-brandBlue text-white rounded-full shadow-xl flex items-center justify-center hover:bg-blue-600 hover:-translate-y-1 transition duration-300"
+        >
+          <i class="ph-fill ph-camera text-2xl"></i>
+        </button>
+      </div>
+    </main>
+  </body>
+</html>

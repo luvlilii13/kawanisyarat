@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deteksi Realtime - Kawan Isyarat</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Titan+One&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Poppins", "sans-serif"],
+              brand: ["Titan One", "cursive"],
+            },
+            colors: {
+              brandBlue: "#2A8DF5",
+              brandSoft: "#f8fafc",
+              brandAmber: "#f59e0b",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        animation: fadeIn 0.5s ease-out forwards;
+        opacity: 0;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-brandSoft text-slate-800 h-screen w-screen flex overflow-hidden font-sans"
+  >
+    <aside class="w-64 bg-white border-r border-slate-100 flex flex-col z-20">
+      <div class="flex flex-col items-center pt-6">
+        <div
+          class="w-16 h-16 bg-slate-400 rounded-full flex items-center justify-center text-white text-3xl mb-2 shadow-md"
+        >
+          <i class="ph ph-user"></i>
+        </div>
+        <h1
+          class="text-lg font-brand text-brandBlue tracking-wide text-center leading-tight"
+        >
+          Kawan Isyarat
+        </h1>
+      </div>
+      <nav class="flex-1 px-4 py-8 space-y-2">
+        <a
+          href="beranda.html"
+          class="w-full flex items-center gap-3 px-4 py-3.5 text-slate-500 hover:bg-blue-50 hover:text-brandBlue rounded-full font-medium transition-all duration-500"
+        >
+          <i class="ph ph-house text-xl"></i> Beranda
+        </a>
+        <a
+          href="deteksi.html"
+          class="w-full flex items-center gap-3 px-4 py-3.5 bg-brandBlue text-white rounded-full font-semibold transition-all duration-500 shadow-md shadow-blue-200"
+        >
+          <i class="ph ph-corners-out text-xl"></i> Deteksi Realtime
+        </a>
+        <a
+          href="kamus.html"
+          class="w-full flex items-center gap-3 px-4 py-3.5 text-slate-500 hover:bg-blue-50 hover:text-brandBlue rounded-full font-medium transition-all duration-500"
+        >
+          <i class="ph ph-book-open text-xl"></i> Kamus Isyarat
+        </a>
+        <a
+          href="komunitas.html"
+          class="w-full flex items-center gap-3 px-4 py-3.5 text-slate-500 hover:bg-blue-50 hover:text-brandBlue rounded-full font-medium transition-all duration-500"
+        >
+          <i class="ph ph-users text-xl"></i> Komunitas
+        </a>
+      </nav>
+      <div class="px-4 pb-2 space-y-2">
+        <button
+          class="w-full flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-slate-800 font-medium transition duration-500"
+        >
+          <i class="ph ph-question text-xl"></i> Bantuan
+        </button>
+        <a
+          href="../../index.html"
+          class="w-full flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-red-500 font-medium transition duration-500"
+        >
+          <i class="ph ph-sign-out text-xl"></i> Keluar
+        </a>
+      </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col px-10 py-6 overflow-hidden">
+      <h2 class="text-3xl font-bold text-slate-900 mb-6">
+        Deteksi AI Real-time
+      </h2>
+
+      <div class="flex flex-col lg:flex-row gap-8 flex-1 overflow-hidden">
+        <div
+          class="lg:w-2/3 bg-white p-4 rounded-[2rem] shadow-sm border border-slate-100 relative flex flex-col min-h-[400px]"
+        >
+          <div
+            class="relative w-full h-full bg-slate-900 rounded-[1.5rem] overflow-hidden flex items-center justify-center"
+          >
+            <img
+              id="yolo-feed"
+              src=""
+              class="w-full h-full object-cover hidden"
+              alt="Video Feed YOLO"
+            />
+
+            <div id="camera-standby" class="text-center text-slate-400">
+              <i class="ph ph-video-camera-slash text-6xl mb-2"></i>
+              <p>Kamera Dinonaktifkan</p>
+            </div>
+
+            <div
+              class="absolute bottom-6 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur-md px-6 py-3 rounded-full flex gap-4 shadow-xl border border-white/50 z-10"
+            >
+              <button
+                id="toggle-camera"
+                onclick="toggleCamera()"
+                class="w-12 h-12 bg-brandBlue text-white rounded-full flex items-center justify-center hover:bg-blue-600 shadow-md transition duration-500"
+              >
+                <i
+                  id="camera-icon"
+                  class="ph-fill ph-video-camera-slash text-xl"
+                ></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:w-1/3 flex flex-col gap-2">
+          <div
+            class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100 flex-1 flex flex-col"
+          >
+            <p
+              class="text-md font-bold text-brandBlue uppercase tracking-wider mb-2"
+            >
+              Hasil Terjemahan
+            </p>
+
+            <h3
+              id="hasil-teks"
+              class="text-5xl font-bold text-slate-900 mb-2 min-h-[60px]"
+            ></h3>
+
+            <p class="text-slate-500 text-sm leading-relaxed flex-1">
+              Gerakan tangan Anda sangat jelas. Lanjutkan dengan huruf
+              berikutnya untuk membentuk sebuah kata.
+            </p>
+            <button
+              onclick="clearText()"
+              class="bg-red-500 text-white px-5 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 w-fit hover:bg-red-600 transition duration-500 shadow-md shadow-red-200"
+            >
+              <i class="ph ph-backspace text-lg"></i> Hapus
+            </button>
+          </div>
+
+          <button
+            onclick="playVoice()"
+            class="w-full bg-brandBlue text-white py-6 rounded-[2rem] font-bold text-xl flex items-center justify-center gap-3 shadow-xl shadow-blue-200 hover:bg-blue-600 hover:scale-105 transition-all duration-500"
+          >
+            <i class="ph-fill ph-speaker-high text-3xl"></i> Putar Suara
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      let isCameraOn = false;
+      const FLASK_SERVER_URL = "http://127.0.0.1:5000";
+      let detectionInterval;
+      let kalimatTerjemahan = "";
+      let lastDetected = "";
+
+      function toggleCamera() {
+    const feed = document.getElementById("yolo-feed");
+    const standby = document.getElementById("camera-standby");
+    const btn = document.getElementById("toggle-camera");
+    const icon = document.getElementById("camera-icon");
+
+    isCameraOn = !isCameraOn;
+
+    if (isCameraOn) {
+        // Tampilkan feed, sembunyikan standby
+        standby.classList.add("hidden");
+        feed.classList.remove("hidden");
+        
+        // Update tampilan tombol
+        btn.classList.remove("bg-brandBlue");
+        btn.classList.add("bg-red-500");
+        icon.classList.remove("ph-video-camera-slash");
+        icon.classList.add("ph-video-camera");
+
+        feed.src = `http://127.0.0.1:5000/video_feed?t=${new Date().getTime()}`;
+        detectionInterval = setInterval(fetchDetection, 1000);
+    } else {
+        standby.classList.remove("hidden");
+        feed.classList.add("hidden");
+        
+        // Reset tampilan tombol
+        btn.classList.remove("bg-red-500");
+        btn.classList.add("bg-brandBlue");
+        icon.classList.remove("ph-video-camera");
+        icon.classList.add("ph-video-camera-slash");
+
+        feed.src = "";
+        clearInterval(detectionInterval);
+    }
+}
+
+      // Fungsi utama pengambil data (menggantikan dua interval yang bentrok)
+      async function fetchDetection() {
+        try {
+          const response = await fetch(`${FLASK_SERVER_URL}/get_detection`);
+          const data = await response.json();
+
+          const elemenHasil = document.getElementById("hasilTerjemahan");
+
+          if (data.deteksi && data.deteksi !== "") {
+            elemenHasil.innerText = data.deteksi.toUpperCase();
+
+            // Logika untuk kalimat panjang
+            if (data.deteksi !== lastDetected) {
+              kalimatTerjemahan += data.deteksi + " ";
+              document.getElementById("hasil-teks").innerText =
+                kalimatTerjemahan.toUpperCase();
+              lastDetected = data.deteksi;
+            }
+          } else {
+            elemenHasil.innerText = "Tangan tidak terdeteksi";
+            lastDetected = "";
+          }
+        } catch (error) {
+          console.error("Gagal mengambil data:", error);
+        }
+      }
+
+      // ... (fungsi clearText dan playVoice tetap sama) ...
+    </script>
+  </body>
+</html>
